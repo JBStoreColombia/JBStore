@@ -213,15 +213,19 @@ function abrirDetalle(categoria, index) {
   document.getElementById("modal-variantes-wrapper").hidden = !conVariantes;
 
   if (conVariantes) {
+    const idxInicial = Math.max(0, prod.variantes.findIndex((v) => !v.agotado));
+    varianteSeleccionada = idxInicial;
     document.getElementById("modal-tipo-variante").textContent = prod.tipoVariante ? `Elige ${prod.tipoVariante}:` : "Elige una opción:";
     document.getElementById("modal-selector-variante").innerHTML = prod.variantes
-      .map((v, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "activo" : ""}" aria-pressed="${i === 0}" onclick="seleccionarVariante(${i}, this)">${escaparHTML(v.etiqueta)}</button>`)
+      .map((v, i) => {
+        const agotado = Boolean(v.agotado);
+        const activo = !agotado && i === idxInicial;
+        const texto = agotado ? `${escaparHTML(v.etiqueta)} (Agotado)` : escaparHTML(v.etiqueta);
+        return `<button type="button" data-i="${i}" class="${activo ? "activo" : ""}${agotado ? " agotado" : ""}" aria-pressed="${activo}" ${agotado ? "disabled" : `onclick="seleccionarVariante(${i}, this)"`}>${texto}</button>`;
+      })
       .join("");
-    document.getElementById("modal-precio-variante").textContent = prod.variantes[0].precio;
+    document.getElementById("modal-precio-variante").textContent = prod.variantes[idxInicial].precio;
   } else {
-    document.getElementById("modal-precio-anterior").textContent = prod.precioAnterior || "";
-    document.getElementById("modal-precio-promocion").textContent = prod.precioPromocion || "";
-  }
 
   renderizarGaleria(prod);
   actualizarBotonWhatsApp(prod);
@@ -329,7 +333,7 @@ function cargarCarrito() {
     const prod = lista[idx];
     let precio = prod.precioPromocion, variante = null;
     if (tieneVariantes(prod)) {
-      const v = prod.variantes.find((x) => x.etiqueta === it.variante);
+      const v = prod.variantes.find((x) => x.etiqueta === it.variante && !x.agotado);
       if (!v) return;
       precio = v.precio; variante = v.etiqueta;
     }
