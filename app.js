@@ -202,7 +202,6 @@ function abrirDetalle(categoria, index) {
   if (!prod) return;
   ultimoFoco = document.activeElement;
   productoModalActual = { categoria, index };
-  varianteSeleccionada = 0;
 
   document.getElementById("modal-marca").textContent = prod.marca || "";
   document.getElementById("modal-nombre").textContent = prod.nombre;
@@ -226,6 +225,10 @@ function abrirDetalle(categoria, index) {
       .join("");
     document.getElementById("modal-precio-variante").textContent = prod.variantes[idxInicial].precio;
   } else {
+    varianteSeleccionada = 0;
+    document.getElementById("modal-precio-anterior").textContent = prod.precioAnterior || "";
+    document.getElementById("modal-precio-promocion").textContent = prod.precioPromocion || "";
+  }
 
   renderizarGaleria(prod);
   actualizarBotonWhatsApp(prod);
