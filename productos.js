@@ -26,8 +26,8 @@ const MODELOS_IPHONE = [
 const PRECIO_ESTUCHE = "$19.990 c/u";
 
 const CABLES_CARGADOR_20W = [
-  "Tipo C a Tipo C",
-  "Tipo C a Lightning",
+  { etiqueta: "Tipo C a Tipo C", agotado: false },
+  { etiqueta: "Tipo C a Lightning", agotado: true },
 ];
 const PRECIO_CARGADOR_20W = "$39.990";
 
@@ -76,7 +76,11 @@ const productos = {
       marca: "Calidad 1.1",
       desc: "Cargador de 20 W de carga rápida, con cable de 1 m Tipo C a Tipo C o Tipo C a Lightning.",
       tipoVariante: "el tipo de cable",
-      variantes: CABLES_CARGADOR_20W.map((c) => ({ etiqueta: c, precio: PRECIO_CARGADOR_20W })),
+      variantes: CABLES_CARGADOR_20W.map((c) => ({
+        etiqueta: c.etiqueta,
+        precio: PRECIO_CARGADOR_20W,
+        agotado: c.agotado,
+      })),
       destacado: true,
       imagenes: [
         "imagenes/productos/cargador-completo-20w-1.jpg",
