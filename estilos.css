@@ -239,6 +239,10 @@ h1,h2,h3{font-family:var(--display);color:var(--blanco);margin:0}
 .selector-variantes button{padding:7px 14px;border-radius:10px;background:var(--ink);border:1px solid var(--line2);color:var(--claro);font-size:13px;font-weight:600}
 .selector-variantes button:hover{border-color:var(--oro)}
 .selector-variantes button.activo{background:var(--degradado-oro);color:#080808;border-color:transparent}
+.selector-variantes button.agotado,
+.selector-variantes button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed;border-color:var(--line)}
+.selector-variantes button.agotado:hover,
+.selector-variantes button:disabled:hover{border-color:var(--line)}
 .modal-acciones-vertical{display:grid;gap:10px;margin-top:auto}
 
 .modal-carrito-caja{max-width:520px;padding:28px 24px 22px}
