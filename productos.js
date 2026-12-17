@@ -134,7 +134,7 @@ const productos = {
       nombre: "Estuches Decorativos para Cargadores",
       marca: "Calidad 1.1",
       desc: "Protectores decorativos con diseños de personajes, animalitos y figuras. Ayudan a proteger y personalizar tu cargador. Pregunta por los diseños disponibles.",
-      precioPromocion: "$14.990 c/u",
+      precioPromocion: "$14.990",
       imagenes: [
         "imagenes/productos/estuche-cargador-1.jpg",
       ],
