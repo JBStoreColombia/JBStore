@@ -53,10 +53,12 @@ function crearTarjetaHTML(categoria, idxOriginal, prod) {
   if (conVariantes) {
     const precios = prod.variantes.map((v) => precioNum(v.precio));
     const min = Math.min(...precios), max = Math.max(...precios);
-    precioHTML = `<span class="precio-actual">${min === max ? fmtCOP(min) : "Desde " + fmtCOP(min)}</span>`;
+    if (min === max) {
+      precioHTML = `<span class="precio-actual">${escaparHTML(prod.variantes[0].precio)}</span>`;
+    } else {
+      precioHTML = `<span class="precio-actual">Desde ${fmtCOP(min)}</span>`;
+    }
   } else {
-    precioHTML = `${prod.precioAnterior ? `<s class="precio-tachado">${escaparHTML(prod.precioAnterior)}</s>` : ""}<span class="precio-actual">${escaparHTML(prod.precioPromocion || "")}</span>`;
-  }
 
   const avisoFotos = fotos.length > 1 ? `, ${fotos.length} fotos` : "";
   const textoBoton = conVariantes ? "Elegir" : "Agregar";
