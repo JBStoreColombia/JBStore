@@ -59,6 +59,8 @@ function crearTarjetaHTML(categoria, idxOriginal, prod) {
       precioHTML = `<span class="precio-actual">Desde ${fmtCOP(min)}</span>`;
     }
   } else {
+    precioHTML = `${prod.precioAnterior ? `<s class="precio-tachado">${escaparHTML(prod.precioAnterior)}</s>` : ""}<span class="precio-actual">${escaparHTML(prod.precioPromocion || "")}</span>`;
+  }
 
   const avisoFotos = fotos.length > 1 ? `, ${fotos.length} fotos` : "";
   const textoBoton = conVariantes ? "Elegir" : "Agregar";
