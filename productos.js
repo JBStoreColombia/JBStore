@@ -69,10 +69,14 @@ const productos = {
       ],
     },
     {
-      nombre: "Smartwatch HK11 Pro Max",
+      nombre: "Smartwatch HK Pro Max",
       marca: "Calidad 1.1",
       desc: "Pantalla AMOLED de alta definición, llamadas y notificaciones (WhatsApp y mensajes), monitoreo deportivo y diferentes estilos de fondo. Incluye 2 correas, cable de carga y manual.",
-      precioPromocion: "$159.990",
+      tipoVariante: "el modelo",
+      variantes: [
+        { etiqueta: "HK 11 Pro Max", precio: "$159.990" },
+        { etiqueta: "HK 10 Pro Max Plus", precio: "$159.990" },
+      ],
       imagenes: [
         "imagenes/productos/hk11-pro-max-1.jpg",
         "imagenes/productos/hk11-pro-max-2.jpg",
