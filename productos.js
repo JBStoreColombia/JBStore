@@ -27,7 +27,7 @@ const PRECIO_ESTUCHE = "$19.990 c/u";
 
 const CABLES_CARGADOR_20W = [
   { etiqueta: "Tipo C a Tipo C", agotado: false },
-  { etiqueta: "Tipo C a Lightning", agotado: true },
+  { etiqueta: "Tipo C a Lightning", agotado: false },
 ];
 const PRECIO_CARGADOR_20W = "$39.990";
 
