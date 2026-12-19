@@ -74,8 +74,8 @@ const productos = {
       desc: "Pantalla AMOLED de alta definición, llamadas y notificaciones (WhatsApp y mensajes), monitoreo deportivo y diferentes estilos de fondo. Incluye 2 correas, cable de carga y manual.",
       tipoVariante: "el modelo",
       variantes: [
-        { etiqueta: "HK 11 Pro Max", precio: "$159.990" },
-        { etiqueta: "HK 10 Pro Max Plus", precio: "$159.990" },
+        { etiqueta: "HK 11 Pro Max", precio: "$179.990" },
+        { etiqueta: "HK 10 Pro Max Plus", precio: "$179.990" },
       ],
       imagenes: [
         "imagenes/productos/hk11-pro-max-1.jpg",
