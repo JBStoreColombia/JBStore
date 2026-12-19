@@ -1,6 +1,6 @@
 "use strict";
 
-const WA_NUMERO = "573146376355";
+const WA_NUMERO = "573177123942";
 const NOMBRE_TIENDA = "JB STORE";
 const CLAVE_CARRITO = "jbstore_carrito_v1";
 
